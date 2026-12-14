@@ -64,3 +64,8 @@ Formato:
 - Commit: el que lleva "T10" en el mensaje (`git log --grep=T10`)
 - Comprobación: al arrancar con proxy, el servicio compara la IP directa con la del proxy y lo registra en el log: info si sale por VPN; warn si ambas IP son iguales o si el servicio de eco falla. No bloquea el arranque ni lanza errores.
 - Tests: `backend/test/egress.startup.test.js` (3 casos con dobles).
+
+## 2026-12-14 · T07 · Lista de scraps con mínimo y último precio (API)
+- Commit: el que lleva "T07" en el mensaje (`git log --grep=T07 --oneline`, primer commit)
+- Comprobación: `GET /api/scraps` incluye `price: {min, last, currency, separator}` calculado con el mismo resumen del detalle. Un scrap sin datos muestra nulos, no ceros. La parte de interfaz (tarjeta) va en un commit posterior con su ID.
+- Tests: `backend/test/scraps.list.summary.test.js` (2 casos).
