@@ -84,3 +84,8 @@ Formato:
 - Commit: el que lleva "T21" en el mensaje (`git log --grep=T21`)
 - Comprobación: `frontend/proxy.conf.json` reenvía `/api` a `http://127.0.0.1:4100` y `angular.json` lo usa en `serve`. El build de producción sigue compilando. El README deja de decir que el proxy no existe.
 - Tests: `backend/test/frontend.config.test.js` (2 casos). El arranque real de `ng serve` no se ha probado en este entorno.
+
+## 2026-12-14 · T09 · Aviso de robots.txt y términos al crear un scrap
+- Commit: el que lleva "T09" en el mensaje (`git log --grep=T09`)
+- Comprobación: al crear un scrap se muestra el aviso y una casilla de confirmación. Sin marcarla no se llama a la API (el error aparece en `acceptTerms`). Al editar un scrap existente el aviso no aparece.
+- Tests: `frontend/src/app/features/scraps/scrap-form.component.spec.ts` (3 casos). Suite de frontend: 23 tests en verde.
