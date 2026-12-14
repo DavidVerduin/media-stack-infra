@@ -79,3 +79,8 @@ Formato:
 - Commit: el que lleva "T07 (interfaz)" en el mensaje (`git log --grep="T07 (interfaz)"`)
 - Comprobación: cada tarjeta de la lista usa `app-price-summary` con los datos de `GET /api/scraps`, sin entrar al detalle. Suite de frontend en verde (20 tests). Pendiente de verificar a ojo en 360 px (ver T01).
 - Tests: cubierto por `scraps.list.summary.test.js` (backend) y `price-summary.component.spec.ts`.
+
+## 2026-12-14 · T21 · Proxy de desarrollo para ng serve
+- Commit: el que lleva "T21" en el mensaje (`git log --grep=T21`)
+- Comprobación: `frontend/proxy.conf.json` reenvía `/api` a `http://127.0.0.1:4100` y `angular.json` lo usa en `serve`. El build de producción sigue compilando. El README deja de decir que el proxy no existe.
+- Tests: `backend/test/frontend.config.test.js` (2 casos). El arranque real de `ng serve` no se ha probado en este entorno.
