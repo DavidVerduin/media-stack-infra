@@ -23,3 +23,8 @@ Formato:
 - Commit: el que lleva "T14" en el mensaje (`git log --grep=T14`)
 - Comprobación: se ejecutan las rutas reales (app con base en memoria). Cubren: avisos con precio de interés por defecto, validación con errores por campo, 404 ante un scrap de otra cuenta, field_id ajeno rechazado, CRUD y borrado, configuración de Telegram sin exponer el token (se busca el valor literal en las respuestas), chat_id inválido, envío de prueba y 409 sin token.
 - Tests: `backend/test/alerts.api.test.js` (9 casos).
+
+## 2026-12-14 · T16 · Rate limit de login probado por HTTP
+- Commit: el que lleva "T16" en el mensaje (`git log --grep=T16`)
+- Comprobación: tras 3 fallos, el cuarto intento (incluso con la contraseña correcta) responde 429 con `Retry-After` entre 1 y 30 s. Un login correcto antes del límite reinicia el contador.
+- Tests: `backend/test/auth.ratelimit.api.test.js` (2 casos).
