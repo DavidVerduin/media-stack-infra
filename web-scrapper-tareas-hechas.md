@@ -44,3 +44,8 @@ Formato:
 - Commit: el que lleva "T13" en el mensaje (`git log --grep=T13`)
 - Comprobación: se añade un logger con niveles error/warn/info/debug. `LOG_LEVEL` se lee en la configuración y se pasa a los servicios y a la app. Con `warn` no se escriben info ni debug; un valor desconocido avisa y usa info.
 - Tests: `backend/test/log.test.js` (5 casos).
+
+## 2026-12-14 · T20 · Aviso cuando la identidad entre ejecuciones es inestable
+- Commit: el que lleva "T20" en el mensaje (`git log --grep=T20`)
+- Comprobación: sin campo clave, cada ejecución registra un aviso en el log y en el resultado. Con clave, pero con items sin valor en ella, se avisa con el número de items afectados. Con clave completa no hay avisos.
+- Tests: `backend/test/engine.warnings.test.js` (4 casos). Nota: la comprobación sobre el log usa un sumidero propio; el aviso no se persiste en la base (quedaría como línea del log).
