@@ -95,3 +95,9 @@ Formato:
 - Comprobación: en el detalle, "Borrar scrap" y "Purgar datos" abren un panel de confirmación; sin pulsar confirmar no se llama a la API. Cancelar no hace nada. La purga permite marcar el borrado del historial (`deleteRuns`). La lista tiene "Purgar datos de todos" con la misma confirmación. Build de producción compila.
 - Tests: `confirm-panel.component.spec.ts` (3 casos) y `scrap-detail.component.spec.ts` (5 casos). Suite de frontend: 31 tests en verde.
 - Pendiente: prueba e2e de estos flujos en navegador (T03).
+
+## 2026-12-14 · T05 · Interfaz de avisos de precio y de Telegram
+- Commit: el que lleva "T05" en el mensaje (`git log --grep=T05`)
+- Comprobación: el detalle de cada scrap incluye el panel de avisos (alta con dirección, umbral y enfriamiento; lista; borrado). Hay una pantalla "Telegram" con chat de destino, activación y prueba; el token nunca se muestra y, sin token en el servidor, se avisa. El build de producción compila. Ajuste durante la prueba: el campo de chat acepta espacios alrededor, como el backend.
+- Tests: `alerts-panel.component.spec.ts` (4 casos) y `telegram-settings.component.spec.ts` (4 casos). Suite de frontend: 39 tests en verde.
+- Pendiente: prueba en navegador de estos flujos.
