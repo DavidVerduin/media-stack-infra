@@ -107,3 +107,9 @@ Formato:
 - Comprobación: `scripts/e2e-flow.sh` arranca el backend real (proceso aparte) y ejecuta 11 pasos: arranque, login, crear scrap con paginación, ejecutar (7 items en 3 páginas), resumen (mínimo 45,50 y máximo 1.234,56), configurar Telegram, crear aviso, cruce con un único mensaje a un bot simulado, ejecución dentro del cooldown sin repetir, historial de avisos y borrado. Salida real: "Flujo e2e completado: 11 pasos OK", código 0. Si no hay Node 22 en el host, lo ejecuta en un contenedor.
 - Nota: para que el scrap lea el sitio de fixtures en 127.0.0.1 hace falta `SCRAPER_ALLOW_PRIVATE_TARGETS=1`. Está apagado por defecto y avisa en el log; el test de servicios comprueba que sin él el guard bloquea.
 - Tests: `scripts/e2e/flow.js` (el propio script es la prueba) y `backend/test/services.wiring.test.js` (caso con el interruptor).
+
+## 2026-12-14 · T01 · Test e2e de layout (360×740 y 1366×768)
+- Commit: el que lleva "T01" en el mensaje (`git log --grep=T01`)
+- Comprobación: Playwright levanta el backend real con el build de Angular y prueba en ambos viewports: login y lista sin scroll horizontal (`scrollWidth − clientWidth ≤ 0`), fondo oscuro (`rgb(13, 13, 13)`), y detalle sin desbordamiento. Ejecutado con `scripts/e2e-ui.sh`: 5 pasos de layout OK.
+- Tests: `frontend/e2e/layout.spec.ts`, `frontend/e2e/helpers.ts`, `frontend/playwright.config.ts`, imagen `frontend/e2e/Dockerfile`, script `scripts/e2e-ui.sh`.
+- Nota: no se ha hecho una prueba negativa (un layout roto que deba fallar). La comprobación demuestra que la medición funciona, pero no que detecte cualquier desbordamiento.
