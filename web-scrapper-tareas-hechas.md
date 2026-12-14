@@ -69,3 +69,8 @@ Formato:
 - Commit: el que lleva "T07" en el mensaje (`git log --grep=T07 --oneline`, primer commit)
 - Comprobación: `GET /api/scraps` incluye `price: {min, last, currency, separator}` calculado con el mismo resumen del detalle. Un scrap sin datos muestra nulos, no ceros. La parte de interfaz (tarjeta) va en un commit posterior con su ID.
 - Tests: `backend/test/scraps.list.summary.test.js` (2 casos).
+
+## 2026-12-14 · T08 · Tarjeta de resumen con formato de precio del scrap
+- Commit: el que lleva "T08" en el mensaje (`git log --grep=T08`)
+- Comprobación: `PriceSummaryComponent` muestra mínimo y último con la moneda y el separador del scrap; con `,` → `1.234,50 EUR`, con `.` → `1,234.50 USD`; sin datos, guiones y nunca ceros.
+- Tests: `frontend/src/app/features/scraps/price-summary.component.spec.ts` (3 casos).
