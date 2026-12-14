@@ -20,4 +20,4 @@ Para la interfaz, utiliza colores oscuros y asegura que se ve correctamente en m
 Utiliza angular 22 para el front end, con signals y test automaticos
 Utiliza nodejs para el backend
 Utiliza SQLite para la base de datos. Haz un diagrama entidad relacion que debes añadir a la documentacion del producto.
-Usa un repositorio git para todo el producto, y ve haciendo commit incrementales y atomicos con los cambios
+Usa el repositorio git actual para el producto, y ve haciendo commit incrementales y atomicos con los cambios
