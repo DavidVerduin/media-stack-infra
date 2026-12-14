@@ -89,3 +89,9 @@ Formato:
 - Commit: el que lleva "T09" en el mensaje (`git log --grep=T09`)
 - Comprobación: al crear un scrap se muestra el aviso y una casilla de confirmación. Sin marcarla no se llama a la API (el error aparece en `acceptTerms`). Al editar un scrap existente el aviso no aparece.
 - Tests: `frontend/src/app/features/scraps/scrap-form.component.spec.ts` (3 casos). Suite de frontend: 23 tests en verde.
+
+## 2026-12-14 · T06 · Borrado de scrap y purga desde la interfaz, con confirmación
+- Commit: el que lleva "T06" en el mensaje (`git log --grep=T06`)
+- Comprobación: en el detalle, "Borrar scrap" y "Purgar datos" abren un panel de confirmación; sin pulsar confirmar no se llama a la API. Cancelar no hace nada. La purga permite marcar el borrado del historial (`deleteRuns`). La lista tiene "Purgar datos de todos" con la misma confirmación. Build de producción compila.
+- Tests: `confirm-panel.component.spec.ts` (3 casos) y `scrap-detail.component.spec.ts` (5 casos). Suite de frontend: 31 tests en verde.
+- Pendiente: prueba e2e de estos flujos en navegador (T03).
