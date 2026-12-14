@@ -13,3 +13,8 @@ Formato:
 ```
 
 ---
+
+## 2026-12-14 · T12 · smoke.sh inicia sesión antes de consultar la salida por VPN
+- Commit: el que lleva "T12" en el mensaje (`git log --grep=T12`)
+- Comprobación: el diagnóstico de salida devolvía 401 sin sesión, así que el humo fallaba. Se confirmó con curl contra el contenedor (401). Al corregir, el script inicia sesión y lo ejecuté en vivo: health ok, egress 200 con `viaVpn: true`. Durante la prueba encontré y corregí un bug propio: la variable `jar` era local y el trap de salida fallaba con `set -u`.
+- Tests: `backend/test/smoke.script.test.js` (2 casos con un doble de curl: contraseña correcta → OK; incorrecta → código 4 sin llamar al diagnóstico).
