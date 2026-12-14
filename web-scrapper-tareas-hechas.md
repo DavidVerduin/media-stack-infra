@@ -113,3 +113,8 @@ Formato:
 - Comprobación: Playwright levanta el backend real con el build de Angular y prueba en ambos viewports: login y lista sin scroll horizontal (`scrollWidth − clientWidth ≤ 0`), fondo oscuro (`rgb(13, 13, 13)`), y detalle sin desbordamiento. Ejecutado con `scripts/e2e-ui.sh`: 5 pasos de layout OK.
 - Tests: `frontend/e2e/layout.spec.ts`, `frontend/e2e/helpers.ts`, `frontend/playwright.config.ts`, imagen `frontend/e2e/Dockerfile`, script `scripts/e2e-ui.sh`.
 - Nota: no se ha hecho una prueba negativa (un layout roto que deba fallar). La comprobación demuestra que la medición funciona, pero no que detecte cualquier desbordamiento.
+
+## 2026-12-14 · T02 · Test e2e de visualización: móvil y escritorio
+- Commit: el que lleva "T02" en el mensaje (`git log --grep=T02`)
+- Comprobación: en 360 px, la lista muestra la tarjeta con "Mínimo" y "Último" (`app-price-summary`) sin entrar al detalle. En 1366 px, el detalle muestra la tabla "Datos en bruto". Ejecutado con `scripts/e2e-ui.sh`.
+- Tests: `frontend/e2e/visualization.spec.ts` (2 casos).
