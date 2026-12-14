@@ -74,3 +74,8 @@ Formato:
 - Commit: el que lleva "T08" en el mensaje (`git log --grep=T08`)
 - Comprobación: `PriceSummaryComponent` muestra mínimo y último con la moneda y el separador del scrap; con `,` → `1.234,50 EUR`, con `.` → `1,234.50 USD`; sin datos, guiones y nunca ceros.
 - Tests: `frontend/src/app/features/scraps/price-summary.component.spec.ts` (3 casos).
+
+## 2026-12-14 · T07 (interfaz) · La lista muestra mínimo y último en cada tarjeta
+- Commit: el que lleva "T07 (interfaz)" en el mensaje (`git log --grep="T07 (interfaz)"`)
+- Comprobación: cada tarjeta de la lista usa `app-price-summary` con los datos de `GET /api/scraps`, sin entrar al detalle. Suite de frontend en verde (20 tests). Pendiente de verificar a ojo en 360 px (ver T01).
+- Tests: cubierto por `scraps.list.summary.test.js` (backend) y `price-summary.component.spec.ts`.
