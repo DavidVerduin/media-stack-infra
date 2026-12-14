@@ -54,3 +54,8 @@ Formato:
 - Commit: el que lleva "T17" en el mensaje (`git log --grep=T17`)
 - Comprobación: las sesiones se guardan en la tabla `sessions` (migración 004) con el hash SHA-256 del token, nunca en claro. Un test cierra la base y la reabre, como tras un reinicio, y la sesión sigue válida. Logout borra la fila; las sesiones caducadas no son válidas; el borrado del usuario las elimina en cascada.
 - Tests: `backend/test/sessions.persist.test.js` (4 casos); `migrations.test.js` actualizado con la migración y la tabla nuevas.
+
+## 2026-12-14 · T15 · Tests del arranque del servicio
+- Commit: el que lleva "T15" en el mensaje (`git log --grep=T15`)
+- Comprobación: `startBackground` registra sólo los scraps habilitados con cron (no los deshabilitados ni los que no tienen cron); programa el job de retención; `stopBackground` deja cero tareas; una expresión de retención inválida falla en el arranque y no se ignora en silencio.
+- Tests: `backend/test/startup.test.js` (3 casos).
