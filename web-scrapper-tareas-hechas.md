@@ -118,3 +118,8 @@ Formato:
 - Commit: el que lleva "T02" en el mensaje (`git log --grep=T02`)
 - Comprobación: en 360 px, la lista muestra la tarjeta con "Mínimo" y "Último" (`app-price-summary`) sin entrar al detalle. En 1366 px, el detalle muestra la tabla "Datos en bruto". Ejecutado con `scripts/e2e-ui.sh`.
 - Tests: `frontend/e2e/visualization.spec.ts` (2 casos).
+
+## 2026-12-14 · T03 · Test e2e de borrado: confirmar y cancelar
+- Commit: el que lleva "T03" en el mensaje (`git log --grep=T03`)
+- Comprobación: en el navegador, "Borrar scrap" abre la confirmación; "Cancelar" cierra sin borrar (la API sigue devolviendo el scrap); "Sí, borrar scrap" lo borra, vuelve a la lista y la API responde 404. Ejecutado con `scripts/e2e-ui.sh`.
+- Tests: `frontend/e2e/delete.spec.ts`.
