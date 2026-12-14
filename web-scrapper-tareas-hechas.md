@@ -34,3 +34,8 @@ Formato:
 - Comprobación: `assertAllowedTarget` rechaza loopback, redes privadas (10/8, 172.16/12, 192.168/16), CGNAT, link-local (incluido 169.254.169.254), IPv4 en entero o abreviada (el parser las normaliza), localhost y nombres `.local`/`.internal`, IPv6 literales, y esquemas distintos de http/https. Cada redirección se valida a mano (`redirect: manual`, máximo 5). Se cablea en producción tanto para el endpoint de prueba como para el programador; un test de arranque comprueba que el fetch real rechaza 127.0.0.1 y 192.168.1.1.
 - Limitación documentada: un nombre DNS público que resuelva a IP privada no se detecta, porque la resolución la hace el proxy.
 - Tests: `backend/test/guard.test.js` (25 casos) y `backend/test/services.wiring.test.js` (2 casos).
+
+## 2026-12-14 · T18 · Zona horaria del servicio (TZ)
+- Commit: el que lleva "T18" en el mensaje (`git log --grep=T18`)
+- Comprobación: el servicio no definía `TZ`, así que los crons se evaluaban en UTC. Se añade `TZ=${FLARESOLVERR_TZ}`, la misma variable que los demás contenedores del stack. El test lee el compose real y comprueba también puerto, proxy, volumen y la espera al healthcheck de gluetun.
+- Tests: `backend/test/compose.config.test.js` (2 casos). Nota: el helper de test ahora monta la raíz del repo para que el test pueda leer el compose.
