@@ -101,3 +101,9 @@ Formato:
 - Comprobación: el detalle de cada scrap incluye el panel de avisos (alta con dirección, umbral y enfriamiento; lista; borrado). Hay una pantalla "Telegram" con chat de destino, activación y prueba; el token nunca se muestra y, sin token en el servidor, se avisa. El build de producción compila. Ajuste durante la prueba: el campo de chat acepta espacios alrededor, como el backend.
 - Tests: `alerts-panel.component.spec.ts` (4 casos) y `telegram-settings.component.spec.ts` (4 casos). Suite de frontend: 39 tests en verde.
 - Pendiente: prueba en navegador de estos flujos.
+
+## 2026-12-14 · T04 · Script e2e del flujo completo
+- Commit: el que lleva "T04" en el mensaje (`git log --grep=T04`)
+- Comprobación: `scripts/e2e-flow.sh` arranca el backend real (proceso aparte) y ejecuta 11 pasos: arranque, login, crear scrap con paginación, ejecutar (7 items en 3 páginas), resumen (mínimo 45,50 y máximo 1.234,56), configurar Telegram, crear aviso, cruce con un único mensaje a un bot simulado, ejecución dentro del cooldown sin repetir, historial de avisos y borrado. Salida real: "Flujo e2e completado: 11 pasos OK", código 0. Si no hay Node 22 en el host, lo ejecuta en un contenedor.
+- Nota: para que el scrap lea el sitio de fixtures en 127.0.0.1 hace falta `SCRAPER_ALLOW_PRIVATE_TARGETS=1`. Está apagado por defecto y avisa en el log; el test de servicios comprueba que sin él el guard bloquea.
+- Tests: `scripts/e2e/flow.js` (el propio script es la prueba) y `backend/test/services.wiring.test.js` (caso con el interruptor).
