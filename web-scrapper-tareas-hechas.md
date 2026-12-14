@@ -59,3 +59,8 @@ Formato:
 - Commit: el que lleva "T15" en el mensaje (`git log --grep=T15`)
 - Comprobación: `startBackground` registra sólo los scraps habilitados con cron (no los deshabilitados ni los que no tienen cron); programa el job de retención; `stopBackground` deja cero tareas; una expresión de retención inválida falla en el arranque y no se ignora en silencio.
 - Tests: `backend/test/startup.test.js` (3 casos).
+
+## 2026-12-14 · T10 · Diagnóstico de salida al arrancar
+- Commit: el que lleva "T10" en el mensaje (`git log --grep=T10`)
+- Comprobación: al arrancar con proxy, el servicio compara la IP directa con la del proxy y lo registra en el log: info si sale por VPN; warn si ambas IP son iguales o si el servicio de eco falla. No bloquea el arranque ni lanza errores.
+- Tests: `backend/test/egress.startup.test.js` (3 casos con dobles).
