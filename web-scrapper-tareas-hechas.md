@@ -28,3 +28,9 @@ Formato:
 - Commit: el que lleva "T16" en el mensaje (`git log --grep=T16`)
 - Comprobación: tras 3 fallos, el cuarto intento (incluso con la contraseña correcta) responde 429 con `Retry-After` entre 1 y 30 s. Un login correcto antes del límite reinicia el contador.
 - Tests: `backend/test/auth.ratelimit.api.test.js` (2 casos).
+
+## 2026-12-14 · T19 · Protección SSRF en el scraping
+- Commit: el que lleva "T19" en el mensaje (`git log --grep=T19`)
+- Comprobación: `assertAllowedTarget` rechaza loopback, redes privadas (10/8, 172.16/12, 192.168/16), CGNAT, link-local (incluido 169.254.169.254), IPv4 en entero o abreviada (el parser las normaliza), localhost y nombres `.local`/`.internal`, IPv6 literales, y esquemas distintos de http/https. Cada redirección se valida a mano (`redirect: manual`, máximo 5). Se cablea en producción tanto para el endpoint de prueba como para el programador; un test de arranque comprueba que el fetch real rechaza 127.0.0.1 y 192.168.1.1.
+- Limitación documentada: un nombre DNS público que resuelva a IP privada no se detecta, porque la resolución la hace el proxy.
+- Tests: `backend/test/guard.test.js` (25 casos) y `backend/test/services.wiring.test.js` (2 casos).
