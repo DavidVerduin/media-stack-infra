@@ -39,3 +39,8 @@ Formato:
 - Commit: el que lleva "T18" en el mensaje (`git log --grep=T18`)
 - Comprobación: el servicio no definía `TZ`, así que los crons se evaluaban en UTC. Se añade `TZ=${FLARESOLVERR_TZ}`, la misma variable que los demás contenedores del stack. El test lee el compose real y comprueba también puerto, proxy, volumen y la espera al healthcheck de gluetun.
 - Tests: `backend/test/compose.config.test.js` (2 casos). Nota: el helper de test ahora monta la raíz del repo para que el test pueda leer el compose.
+
+## 2026-12-14 · T13 · LOG_LEVEL con efecto real
+- Commit: el que lleva "T13" en el mensaje (`git log --grep=T13`)
+- Comprobación: se añade un logger con niveles error/warn/info/debug. `LOG_LEVEL` se lee en la configuración y se pasa a los servicios y a la app. Con `warn` no se escriben info ni debug; un valor desconocido avisa y usa info.
+- Tests: `backend/test/log.test.js` (5 casos).
