@@ -49,3 +49,8 @@ Formato:
 - Commit: el que lleva "T20" en el mensaje (`git log --grep=T20`)
 - Comprobación: sin campo clave, cada ejecución registra un aviso en el log y en el resultado. Con clave, pero con items sin valor en ella, se avisa con el número de items afectados. Con clave completa no hay avisos.
 - Tests: `backend/test/engine.warnings.test.js` (4 casos). Nota: la comprobación sobre el log usa un sumidero propio; el aviso no se persiste en la base (quedaría como línea del log).
+
+## 2026-12-14 · T17 · Sesiones persistentes en SQLite
+- Commit: el que lleva "T17" en el mensaje (`git log --grep=T17`)
+- Comprobación: las sesiones se guardan en la tabla `sessions` (migración 004) con el hash SHA-256 del token, nunca en claro. Un test cierra la base y la reabre, como tras un reinicio, y la sesión sigue válida. Logout borra la fila; las sesiones caducadas no son válidas; el borrado del usuario las elimina en cascada.
+- Tests: `backend/test/sessions.persist.test.js` (4 casos); `migrations.test.js` actualizado con la migración y la tabla nuevas.
