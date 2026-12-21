@@ -332,3 +332,56 @@ Respuesta: La documentacion la has generado tu asi que te dejo decidir.
 **Necesitan tu revisión (🟡):** cualquier cosa que haga push o que se ejecute contra la API real (CI en GitHub, disparo automático de IA, historial automático de la wiki), la programación de tareas del sistema, la migración de contenido de la wiki y la prueba del piloto.
 
 **Necesitan tu decisión o acceso (🔴):** elegir la herramienta de wiki, crear repos en GitHub, mover `media-server`, renombrar el proyecto, configurar protección de ramas y secretos, desplegar la wiki en el servidor, y decidir la visibilidad y la copia multimedia.
+
+---
+
+# Estado de avance (actualizado 2026-12-21)
+
+## Hecho (🟢 local, sin push)
+
+| Tarea | Resultado | Dónde |
+|---|---|---|
+| 1.6 Añadir a git plan y docs | Hecho | `media-server` commit `71c2866` |
+| 1.1 Estructura de la matriz | README, CLAUDE.md corto, docs (flujo, DoD, rutas I3, tareas manuales), carpetas `skills/` `hooks/` `scripts/` (vacías las dos primeras) | `~/projects` (commit `2434355`) |
+| 1.4 URL de control-panel | `.gitmodules` sin alias SSH. **No verificado con `git ls-remote`** | `media-server` commit `5366d7d` |
+| 1.5 README de clonación | Hecho | `~/projects/README.md` |
+| 1.7 compose queda en media-server | Confirmado, sin cambios | — |
+| I3 Rutas absolutas | Analizado: 7 volúmenes `~/media-server/...` en el compose, `MEDIA_SERVER_DIR` en `media-stack.sh`, textos en READMEs. Sin cron/systemd | `~/projects/docs/rutas-absolutas-i3.md` |
+| 8.1 Script de copia | `scripts/backup.sh` (método 3, `--no-stop`, `--dry-run`) | `~/projects/scripts/` |
+| 8.3 Prueba de restauración | `scripts/restore-test.sh`. Copia real hecha (300 MB) en `~/ecosystem-backups/`. `sqlite3` no instalado: integridad de la BD sin comprobar | idem |
+| 8.5 Exclusiones | Imágenes Docker, código y multimedia fuera de la copia | `backup.sh` |
+| 2.1 Dockerfile + compose + `.env.example` | Verificado: `docker compose up` → contenedor healthy | `~/projects/project-template` |
+| 2.2 Workflows reutilizables | `docker-build`, `test`, `issue-guard`, `ai-task`. **No probados en GitHub** | `~/projects/ecosystem-workflows` |
+| 2.4 Pipeline de tests | lint (secretos), unitario, e2e de humo: pasan en contenedor Node 22. Playwright no incluido | template |
+| 2.6 Plantillas issue y PR | Hecho | template `.github/` |
+| 2.7 Esqueleto de wiki | `explicacion`, `tecnica`, `historial` | template `wiki/` |
+| 2.8 CLAUDE.md corto | Hecho | template |
+| 2.10 Hook de logs | Script probado con log de ejemplo. **No registrado en settings** | template `.claude/hooks/` |
+| 3.3 Salvaguarda de análisis | Escrita en `issue-guard.yml`. **No probada con issues reales** | ecosystem-workflows |
+
+## Pendiente de hacer yo (🟢)
+
+- 3.7 Skills `/feature` y `/bugfix`.
+- 3.5 Check de "cambios mínimos" (ficheros del diff vs plan).
+- 5.1 / 5.3 / 5.4 Métricas de tokens (formato de transcripciones, script, tabla por tarea y proyecto).
+- 4.2 / 4.4 / 4.5 Estructura de la wiki propia (app web sin librerías, SQLite) y su CI.
+- 4.8 Separación público/privado del portfolio.
+- Preparar el cambio de rutas del compose y `media-stack.sh` (a relativas) para cuando muevas `media-server`.
+- D8 Investigar reanudación de tareas sin tokens y petición desde el móvil.
+- 6.2 Aplicar la plantilla a web-scrapper (sin renombrar hasta la reestructuración).
+- 4.6 Leer `web-scrapper-manager/docs/` y proponer qué va a la wiki.
+
+## Tareas tuyas (🔴 / 🟡)
+
+1. 🔴 **Crear repos vacíos en GitHub:** `ecosystem`, `ecosystem-workflows`, `project-template` (marcar como *template repository*), `wiki`, y el repo remoto de `media-server`.
+2. 🔴 **Comprobar acceso SSH** de tu clave por defecto: `git ls-remote git@github.com:DavidVerduin/media-stack-control-panel.git`.
+3. 🔴 **Autor de los commits de `~/projects`:** usan el email placeholder `x@x`. Reescribir antes de subir: `git rebase --root --exec 'git commit --amend --reset-author --no-edit'`.
+4. 🔴 **Mover `media-server`** a `~/projects/media-server`: repetir `backup.sh`, `./media-stack.sh stop`, mover, aplicar el cambio de rutas (yo lo preparo), `docker compose up -d`.
+5. 🔴 **Registrar submódulos** en `~/projects`: `media-server`, `ecosystem-workflows`, `project-template`.
+6. 🔴 **Subir (push)** los repos y 🟡 **probar los workflows en GitHub** (hasta entonces las referencias `DavidVerduin/ecosystem-workflows@main` no resuelven).
+7. 🔴 **Secretos** `ANTHROPIC_API_KEY` por repo y **protección de rama** (tests obligatorios antes del merge).
+8. 🟡 **Primera ejecución de `ai-feature`**: supervisar, consume tokens reales.
+9. 🟡 **Programar la copia** (systemd timer o cron) tras revisar `backup.sh`; instalar `sqlite3` para el check de integridad.
+10. 🟡 **Línea base de tokens** (1–2 semanas de uso normal) antes de aplicar las reglas de ahorro.
+11. 🔴 **Desplegar la wiki** en el servidor cuando esté lista, y definir el alcance de la web de ROL.
+12. 🟡 **Revisar** la propuesta de migración de docs de web-scrapper a la wiki.
