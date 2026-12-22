@@ -32,7 +32,7 @@ services:
       - PGID=1000
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/qbittorrent:/config
+      - ./qbittorrent:/config
       - /mnt/storage/downloads:/downloads
     depends_on:
       - gluetun
@@ -46,8 +46,8 @@ services:
     ports:
       - 8096:8096
     volumes:
-      - ~/media-server/jellyfin:/config
-      - ~/media-server/jellyfin-cache:/cache
+      - ./jellyfin:/config
+      - ./jellyfin-cache:/cache
       - /mnt/storage:/media
     restart: unless-stopped
 
@@ -72,7 +72,7 @@ services:
       - PGID=1000
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/prowlarr:/config
+      - ./prowlarr:/config
     ports:
       - 9696:9696
     restart: unless-stopped
@@ -86,7 +86,7 @@ services:
       - PGID=1000
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/sonarr:/config
+      - ./sonarr:/config
       - /mnt/storage:/media
     ports:
       - 8989:8989
@@ -101,7 +101,7 @@ services:
       - PGID=1000
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/radarr:/config
+      - ./radarr:/config
       - /mnt/storage:/media
     ports:
       - 7878:7878
@@ -116,7 +116,7 @@ services:
       - PGID=1000
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/bazarr:/config
+      - ./bazarr:/config
       - /mnt/storage:/media
     ports:
       - 6767:6767
@@ -130,7 +130,7 @@ services:
     environment:
       - TZ=${FLARESOLVERR_TZ}
     volumes:
-      - ~/media-server/jellyseerr:/app/config
+      - ./jellyseerr:/app/config
     ports:
       - 5055:5055
     restart: unless-stopped

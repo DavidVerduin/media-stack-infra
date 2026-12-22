@@ -21,20 +21,20 @@ gluetun. Interfaz en `http://<servidor>:4100`. Ver
 ## Clonar este repo (primera vez, o en una máquina nueva)
 
 ```bash
-git clone --recurse-submodules git@github.com:TU_USUARIO/media-stack-infra.git ~/media-server
+git clone --recurse-submodules git@github.com:TU_USUARIO/media-stack-infra.git ~/projects/media-server
 ```
 
 Si ya lo clonaste sin `--recurse-submodules` y `control-panel/` aparece vacío:
 
 ```bash
-cd ~/media-server
+cd ~/projects/media-server
 git submodule update --init --recursive
 ```
 
 ## Primer despliegue en el servidor
 
 ```bash
-cd ~/media-server
+cd ~/projects/media-server
 cp .env.example .env
 nano .env   # pon tu PIN real
 
@@ -53,10 +53,10 @@ docker compose up -d
 1. Edita dentro de `control-panel/` normalmente (VS Code Remote-SSH, Codex, lo que uses).
 2. `cd control-panel && git add . && git commit -m "..." && git push` — esto
    dispara el CI/CD de ESE repo, que reconstruye y publica en GHCR.
-3. Vuelve a `~/media-server` (la raíz) y actualiza el puntero del submodule
+3. Vuelve a `~/projects/media-server` (la raíz) y actualiza el puntero del submodule
    para que quede registrado qué commit exacto de control-panel usa este repo:
    ```bash
-   cd ~/media-server
+   cd ~/projects/media-server
    git add control-panel
    git commit -m "Actualiza puntero de control-panel"
    git push

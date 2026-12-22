@@ -18,7 +18,7 @@ trap 'echo "ERROR en línea $LINENO: $BASH_COMMAND" >&2' ERR
 readonly DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly COMPOSE_FILE="$DIR/docker-compose.yml"
 readonly BACKUP_DIR="${BACKUP_DIR:-$HOME/media-server-backups}"
-readonly MEDIA_SERVER_DIR="${MEDIA_SERVER_DIR:-$HOME/media-server}"
+readonly MEDIA_SERVER_DIR="${MEDIA_SERVER_DIR:-$DIR}"
 
 cd "$DIR"
 

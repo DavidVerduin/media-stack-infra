@@ -131,8 +131,8 @@ Cierra sesión y vuelve a entrar (o reinicia) para que el cambio de grupo tenga 
 Estructura de carpetas:
 ```bash
 mkdir -p /mnt/storage/{movies,tv,downloads}
-mkdir -p ~/media-server/{jellyfin,qbittorrent,prowlarr,sonarr,radarr,bazarr,jellyseerr}
-cd ~/media-server
+mkdir -p ~/projects/media-server/{jellyfin,qbittorrent,prowlarr,sonarr,radarr,bazarr,jellyseerr}
+cd ~/projects/media-server
 ```
 
 `docker-compose.yml` completo del stack (sin el `version:` — es un atributo obsoleto):
@@ -168,7 +168,7 @@ services:
       - PGID=1000
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/qbittorrent:/config
+      - ~/projects/media-server/qbittorrent:/config
       - /mnt/storage/downloads:/downloads
     depends_on:
       - gluetun
@@ -180,7 +180,7 @@ services:
     ports:
       - 8096:8096
     volumes:
-      - ~/media-server/jellyfin:/config
+      - ~/projects/media-server/jellyfin:/config
       - /mnt/storage:/media
     restart: unless-stopped
 
@@ -205,7 +205,7 @@ services:
       - PGID=1000
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/prowlarr:/config
+      - ~/projects/media-server/prowlarr:/config
     ports:
       - 9696:9696
     restart: unless-stopped
@@ -218,7 +218,7 @@ services:
       - PGID=1000
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/sonarr:/config
+      - ~/projects/media-server/sonarr:/config
       - /mnt/storage:/media
     ports:
       - 8989:8989
@@ -232,7 +232,7 @@ services:
       - PGID=1000
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/radarr:/config
+      - ~/projects/media-server/radarr:/config
       - /mnt/storage:/media
     ports:
       - 7878:7878
@@ -246,7 +246,7 @@ services:
       - PGID=1000
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/bazarr:/config
+      - ~/projects/media-server/bazarr:/config
       - /mnt/storage:/media
     ports:
       - 6767:6767
@@ -258,7 +258,7 @@ services:
     environment:
       - TZ=Europe/Madrid
     volumes:
-      - ~/media-server/jellyseerr:/app/config
+      - ~/projects/media-server/jellyseerr:/app/config
     ports:
       - 5055:5055
     restart: unless-stopped
@@ -446,7 +446,7 @@ Luego conecta Sonarr y Radarr (Settings → Services), con host `sonarr`/`radarr
 ## 11. Panel de control web: repos, CI/CD y GHCR
 
 ### Arquitectura final
-- **`media-stack-infra`**: repo con `docker-compose.yml`, `.env.example`, `README.md` — vive en `~/media-server`
+- **`media-stack-infra`**: repo con `docker-compose.yml`, `.env.example`, `README.md` — vive en `~/projects/media-server`
 - **`media-stack-control-panel`**: repo independiente con el código del panel (backend Node/Express + frontend estático), con su propio CI/CD que publica en GHCR
 - El primero referencia al segundo como **submodule**, solo para poder editarlo cómodamente (VS Code Remote-SSH); el `docker-compose.yml` siempre despliega la **imagen publicada**, nunca construye desde el submodule directamente
 - Watchtower recoge automáticamente las nuevas versiones de la imagen
