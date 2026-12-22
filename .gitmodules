@@ -1,3 +1,6 @@
 [submodule "control-panel"]
 	path = control-panel
 	url = git@github.com:DavidVerduin/media-stack-control-panel.git
+[submodule "web-scrapper-manager"]
+	path = web-scrapper-manager
+	url = git@github.com:DavidVerduin/web-scrapper.git
