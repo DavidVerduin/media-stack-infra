@@ -151,32 +151,6 @@ services:
       - "8081:8080"   # 8080 ya lo usa gluetun/qbittorrent, por eso 8081 en el host
     restart: unless-stopped
 
-  # --- Web Scrapper Manager: scraps de webs; toda su salida pasa por gluetun (VPN) ---
-  web-scrapper-manager:
-    # Como control-panel: imagen publicada por el CI del repo web-scrapper y actualizada por Watchtower.
-    # Si no existe en GHCR, `docker compose up` la construye desde ./web-scrapper-manager.
-    image: ghcr.io/${GITHUB_REPO_USER}/web-scrapper:latest
-    build:
-      context: ./web-scrapper-manager
-      dockerfile: Dockerfile
-    container_name: web-scrapper-manager
-    environment:
-      - PORT=4100
-      - HTTP_PROXY=http://${GLUETUN_HTTPPROXY_USER}:${GLUETUN_HTTPPROXY_PASSWORD}@gluetun:8888
-      - ADMIN_USERNAME=${WEB_SCRAPPER_ADMIN_USER:-admin}
-      - ADMIN_PASSWORD=${WEB_SCRAPPER_ADMIN_PASSWORD:-}
-      - TELEGRAM_BOT_TOKEN=${WEB_SCRAPPER_TELEGRAM_BOT_TOKEN:-}
-      - TZ=${FLARESOLVERR_TZ}
-      - LOG_LEVEL=info
-    ports:
-      - 4100:4100
-    volumes:
-      - ./web-scrapper-manager/data:/data
-    depends_on:
-      gluetun:
-        condition: service_healthy
-    restart: unless-stopped
-
   # --- Panel de control
   control-panel:
     image: ghcr.io/${GITHUB_REPO_USER}/${GITHUB_REPO_NAME}:latest

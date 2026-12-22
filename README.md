@@ -10,13 +10,9 @@ referenciado aquí para poder editarlo cómodamente (VS Code Remote-SSH, Codex,
 etc.). El `docker-compose.yml` NUNCA construye desde esta carpeta: siempre usa
 la imagen publicada en GHCR por el CI/CD de ese repo.
 
-## Web Scrapper Manager
+## Web Scrapper
 
-Gestor de scraps web (`web-scrapper-manager/`): define URLs, pasos y campos,
-programa ejecuciones, muestra mínimos/máximos y avisa por Telegram. Es una
-imagen propia construida desde este repo y sale a Internet por el proxy de
-gluetun. Interfaz en `http://<servidor>:4100`. Ver
-[`web-scrapper-manager/README.md`](web-scrapper-manager/README.md).
+`web-scrapper` es un proyecto independiente (repo `web-scrapper`, carpeta `~/projects/web-scrapper`), no forma parte de este stack. Si se usa su override `docker-compose.vpn.yml`, sale a Internet por el proxy de gluetun de este stack a través de la red `media-server_default`.
 
 ## Clonar este repo (primera vez, o en una máquina nueva)
 
