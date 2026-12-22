@@ -153,10 +153,12 @@ services:
 
   # --- Web Scrapper Manager: scraps de webs; toda su salida pasa por gluetun (VPN) ---
   web-scrapper-manager:
+    # Como control-panel: imagen publicada por el CI del repo web-scrapper y actualizada por Watchtower.
+    # Si no existe en GHCR, `docker compose up` la construye desde ./web-scrapper-manager.
+    image: ghcr.io/${GITHUB_REPO_USER}/web-scrapper:latest
     build:
       context: ./web-scrapper-manager
       dockerfile: Dockerfile
-    image: web-scrapper-manager:local
     container_name: web-scrapper-manager
     environment:
       - PORT=4100
