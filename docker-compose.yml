@@ -1,5 +1,6 @@
-version: "3.8"
-
+# Los puertos se publican solo en IPv4 (0.0.0.0): el servidor tiene IPv6 global y ahí
+# no hay NAT. FlareSolverr, el proxy de gluetun y la API de Watchtower no se publican:
+# solo se usan desde la red interna de Docker.
 services:
 
   # --- VPN gateway: TODO el tráfico de qbittorrent pasa por aquí ---
@@ -17,10 +18,9 @@ services:
       - HTTPPROXY_USER=${GLUETUN_HTTPPROXY_USER}
       - HTTPPROXY_PASSWORD=${GLUETUN_HTTPPROXY_PASSWORD}
     ports:
-      - 8080:8080     # qBittorrent WebUI (se sirve a través de gluetun)
-      - 8888:8888     # Proxy HTTP de gluetun (para Prowlarr/Sonarr/Radarr)
-      - 6881:6881
-      - 6881:6881/udp
+      - 0.0.0.0:8080:8080     # qBittorrent WebUI (se sirve a través de gluetun)
+      - 0.0.0.0:6881:6881
+      - 0.0.0.0:6881:6881/udp
     restart: unless-stopped
 
   qbittorrent:
@@ -44,7 +44,7 @@ services:
     container_name: jellyfin
     user: "1000:1000"
     ports:
-      - 8096:8096
+      - 0.0.0.0:8096:8096
     volumes:
       - ./jellyfin:/config
       - ./jellyfin-cache:/cache
@@ -60,8 +60,6 @@ services:
       - PROXY_URL=http://gluetun:8888
       - PROXY_USERNAME=${FLARESOLVERR_PROXY_USERNAME}
       - PROXY_PASSWORD=${FLARESOLVERR_PROXY_PASSWORD}
-    ports:
-      - 8191:8191
     restart: unless-stopped
   # --- Prowlarr: gestor central de indexadores (trackers de torrent) ---
   prowlarr:
@@ -74,7 +72,7 @@ services:
     volumes:
       - ./prowlarr:/config
     ports:
-      - 9696:9696
+      - 0.0.0.0:9696:9696
     restart: unless-stopped
 
   # --- Sonarr: busca y descarga automáticamente episodios de series ---
@@ -89,7 +87,7 @@ services:
       - ./sonarr:/config
       - /mnt/storage:/media
     ports:
-      - 8989:8989
+      - 0.0.0.0:8989:8989
     restart: unless-stopped
 
   # --- Radarr: lo mismo que Sonarr pero para películas ---
@@ -104,7 +102,7 @@ services:
       - ./radarr:/config
       - /mnt/storage:/media
     ports:
-      - 7878:7878
+      - 0.0.0.0:7878:7878
     restart: unless-stopped
 
   # --- Bazarr: descarga subtítulos automáticamente para Sonarr/Radarr ---
@@ -119,7 +117,7 @@ services:
       - ./bazarr:/config
       - /mnt/storage:/media
     ports:
-      - 6767:6767
+      - 0.0.0.0:6767:6767
     restart: unless-stopped
 
   # --- Jellyseerr: pantalla de "solicitar contenido" estilo Netflix, conectada a Jellyfin ---
@@ -132,7 +130,7 @@ services:
     volumes:
       - ./jellyseerr:/app/config
     ports:
-      - 5055:5055
+      - 0.0.0.0:5055:5055
     restart: unless-stopped
   # --- Watchtower: mantiene todas las imágenes actualizadas automáticamente,
   #     incluyendo control-panel cuando el CI/CD publique una nueva versión ---
@@ -147,17 +145,15 @@ services:
       - WATCHTOWER_HTTP_API_UPDATE=true
       - WATCHTOWER_HTTP_API_PERIODIC_POLLS=true   # mantiene también el chequeo nocturno normal
       - WATCHTOWER_HTTP_API_TOKEN=${WATCHTOWER_HTTP_API_TOKEN}
-    ports:
-      - "8081:8080"   # 8080 ya lo usa gluetun/qbittorrent, por eso 8081 en el host
     restart: unless-stopped
 
   # --- Panel de control
   control-panel:
     image: ghcr.io/${GITHUB_REPO_USER}/${GITHUB_REPO_NAME}:latest
     container_name: control-panel
-    env_file:
-      - .env
     environment:
+      - CONTROL_PIN=${CONTROL_PIN}
+      - WATCHTOWER_HTTP_API_TOKEN=${WATCHTOWER_HTTP_API_TOKEN}
       - CONTROL_PANEL_IMAGE=ghcr.io/${GITHUB_REPO_USER}/${GITHUB_REPO_NAME}:latest
       - WATCHTOWER_HOST=watchtower
       - WATCHTOWER_PORT=8080
@@ -167,5 +163,5 @@ services:
       - /mnt/storage:/storage:ro       # solo lectura, solo para medir espacio libre
       - ~/.docker/config.json:/docker-config/config.json:ro
     ports:
-      - 4000:4000
+      - 0.0.0.0:4000:4000
     restart: unless-stopped
