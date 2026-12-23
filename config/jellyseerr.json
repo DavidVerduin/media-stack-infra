@@ -25,7 +25,7 @@
   "radarr": [
     {
       "activeDirectory": "/media/movies",
-      "activeProfileName": "HD-1080p",
+      "activeProfileName": "B6 4K",
       "baseUrl": "",
       "hostname": "radarr",
       "is4k": false,
@@ -45,7 +45,7 @@
       "activeAnimeDirectory": "/media/tv",
       "activeAnimeProfileName": "Anime",
       "activeDirectory": "/media/tv",
-      "activeProfileName": "HD-1080p",
+      "activeProfileName": "B6 4K",
       "animeSeriesType": "anime",
       "animeTags": [],
       "baseUrl": "",

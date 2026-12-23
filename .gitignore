@@ -11,3 +11,4 @@ qbittorrent/
 radarr/
 sonarr/
 jellyfin-cache/
+__pycache__/

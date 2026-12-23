@@ -6,7 +6,7 @@
     "backupInterval": 7,
     "backupRetention": 28,
     "instanceName": "Prowlarr",
-    "logLevel": "debug",
+    "logLevel": "info",
     "urlBase": ""
   },
   "tag": [
