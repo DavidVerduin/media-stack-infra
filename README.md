@@ -38,11 +38,37 @@ nano .env   # pon tu PIN real
 docker login ghcr.io -u TU_USUARIO_GITHUB
 # (usa un Personal Access Token con permiso "read:packages" como contraseña)
 
-# Sustituye TU_USUARIO_GITHUB en docker-compose.yml por tu usuario real,
-# y revisa las variables de gluetun (VPN_SERVICE_PROVIDER, WIREGUARD_PRIVATE_KEY, etc.)
+# Completa en .env GITHUB_REPO_USER, GITHUB_REPO_NAME y las variables de gluetun
 
 docker compose up -d
 ```
+
+## Configuración de las aplicaciones en JSON
+
+`config/*.json` guarda la configuración de Radarr, Sonarr, Prowlarr, Bazarr y Jellyseerr:
+perfiles, formatos, tamaños, indexadores, conexiones e idiomas. No contiene secretos.
+
+```bash
+scripts/arr-config.py export            # del servidor al JSON (tras cambiar algo en la web)
+scripts/arr-config.py diff              # qué cambiaría
+scripts/arr-config.py apply radarr      # del JSON al servidor (sin nombre: todas)
+```
+
+`apply` crea y actualiza, pero no borra. El repo es público: `export` se niega a guardar si
+detecta una clave o contraseña de `.env` o de las aplicaciones.
+
+### Reconstruir desde cero
+
+1. `docker compose up -d` y esperar a que arranquen: cada aplicación genera su clave de API.
+2. En `.env`, rellenar `SERVARR_*`, `QBITTORRENT_*` y `OPENSUBTITLES_*`. La contraseña inicial de
+   qBittorrent sale en `docker logs qbittorrent`; cámbiala en su web.
+3. Crear `/mnt/storage/{movies,tv,downloads}`.
+4. `scripts/arr-config.py apply radarr sonarr prowlarr bazarr`
+5. A mano: asistente de Jellyfin (usuario y bibliotecas) y primer acceso a Jellyseerr.
+6. `scripts/arr-config.py apply jellyseerr`
+
+Se hace a mano porque no está en el JSON: usuarios, login de Bazarr, ajustes de Jellyfin y de
+qBittorrent, y la lista de películas y series. Para recuperarlo todo, usar la copia de seguridad.
 
 ## Actualizar el panel de control (código)
 

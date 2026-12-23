@@ -1,0 +1,457 @@
+{
+  "config/mediamanagement": {
+    "autoUnmonitorPreviouslyDownloadedEpisodes": false,
+    "recycleBin": "",
+    "recycleBinCleanupDays": 7,
+    "downloadPropersAndRepacks": "preferAndUpgrade",
+    "createEmptySeriesFolders": false,
+    "deleteEmptyFolders": false,
+    "fileDate": "none",
+    "rescanAfterRefresh": "always",
+    "setPermissionsLinux": false,
+    "chmodFolder": "755",
+    "chownGroup": "",
+    "episodeTitleRequired": "always",
+    "skipFreeSpaceCheckWhenImporting": false,
+    "minimumFreeSpaceWhenImporting": 100,
+    "copyUsingHardlinks": true,
+    "useScriptImport": false,
+    "scriptImportPath": "",
+    "importExtraFiles": false,
+    "extraFileExtensions": "srt",
+    "enableMediaInfo": true
+  },
+  "config/naming": {
+    "renameEpisodes": false,
+    "replaceIllegalCharacters": true,
+    "colonReplacementFormat": 4,
+    "customColonReplacementFormat": "",
+    "multiEpisodeStyle": 5,
+    "standardEpisodeFormat": "{Series Title} - S{season:00}E{episode:00} - {Episode Title} {Quality Full}",
+    "dailyEpisodeFormat": "{Series Title} - {Air-Date} - {Episode Title} {Quality Full}",
+    "animeEpisodeFormat": "{Series Title} - S{season:00}E{episode:00} - {Episode Title} {Quality Full}",
+    "seriesFolderFormat": "{Series Title}",
+    "seasonFolderFormat": "Season {season}",
+    "specialsFolderFormat": "Specials"
+  },
+  "config/downloadclient": {
+    "downloadClientWorkingFolders": "_UNPACK_|_FAILED_",
+    "enableCompletedDownloadHandling": true,
+    "autoRedownloadFailed": true,
+    "autoRedownloadFailedFromInteractiveSearch": true
+  },
+  "config/host": {
+    "analyticsEnabled": true,
+    "authenticationMethod": "forms",
+    "authenticationRequired": "enabled",
+    "backupInterval": 7,
+    "backupRetention": 28,
+    "instanceName": "Sonarr",
+    "logLevel": "debug",
+    "urlBase": ""
+  },
+  "customformat": [
+    {
+      "name": "Japanese",
+      "includeCustomFormatWhenRenaming": false,
+      "specifications": [
+        {
+          "name": "Japanese",
+          "implementation": "LanguageSpecification",
+          "negate": false,
+          "required": false,
+          "fields": {
+            "value": 8,
+            "exceptLanguage": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Language: Original",
+      "includeCustomFormatWhenRenaming": false,
+      "specifications": [
+        {
+          "name": "Original Language",
+          "implementation": "LanguageSpecification",
+          "negate": false,
+          "required": false,
+          "fields": {
+            "value": -2,
+            "exceptLanguage": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Language: Prefer Dutch",
+      "includeCustomFormatWhenRenaming": false,
+      "specifications": [
+        {
+          "name": "Dutch Language",
+          "implementation": "LanguageSpecification",
+          "negate": false,
+          "required": false,
+          "fields": {
+            "value": 7,
+            "exceptLanguage": false
+          }
+        },
+        {
+          "name": "Flemish Language",
+          "implementation": "LanguageSpecification",
+          "negate": false,
+          "required": false,
+          "fields": {
+            "value": 19,
+            "exceptLanguage": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Not Dubbed",
+      "includeCustomFormatWhenRenaming": false,
+      "specifications": [
+        {
+          "name": "Not dubbed",
+          "implementation": "ReleaseTitleSpecification",
+          "negate": true,
+          "required": false,
+          "fields": {
+            "value": "(?i)(english dub|dub|yameii|vostfr)"
+          }
+        },
+        {
+          "name": "Original language",
+          "implementation": "LanguageSpecification",
+          "negate": false,
+          "required": false,
+          "fields": {
+            "value": -2,
+            "exceptLanguage": false
+          }
+        }
+      ]
+    }
+  ],
+  "qualitydefinition": [
+    {
+      "title": "Unknown",
+      "minSize": 1,
+      "preferredSize": 95,
+      "maxSize": 199.9
+    },
+    {
+      "title": "SDTV",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "WEBRip-480p",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "WEBDL-480p",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "DVD",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "Bluray-480p",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "Bluray-576p",
+      "minSize": 2,
+      "preferredSize": 95,
+      "maxSize": 100
+    },
+    {
+      "title": "HDTV-720p",
+      "minSize": 3,
+      "preferredSize": 95,
+      "maxSize": 125
+    },
+    {
+      "title": "HDTV-1080p",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": 125
+    },
+    {
+      "title": "Raw-HD",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": null
+    },
+    {
+      "title": "WEBRip-720p",
+      "minSize": 3,
+      "preferredSize": 95,
+      "maxSize": 130
+    },
+    {
+      "title": "WEBDL-720p",
+      "minSize": 3,
+      "preferredSize": 95,
+      "maxSize": 130
+    },
+    {
+      "title": "Bluray-720p",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": 130
+    },
+    {
+      "title": "WEBRip-1080p",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": 130
+    },
+    {
+      "title": "WEBDL-1080p",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": 130
+    },
+    {
+      "title": "Bluray-1080p",
+      "minSize": 4,
+      "preferredSize": 95,
+      "maxSize": 155
+    },
+    {
+      "title": "Bluray-1080p Remux",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": null
+    },
+    {
+      "title": "HDTV-2160p",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": 199.9
+    },
+    {
+      "title": "WEBRip-2160p",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": null
+    },
+    {
+      "title": "WEBDL-2160p",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": null
+    },
+    {
+      "title": "Bluray-2160p",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": null
+    },
+    {
+      "title": "Bluray-2160p Remux",
+      "minSize": 35,
+      "preferredSize": 95,
+      "maxSize": null
+    }
+  ],
+  "qualityprofile": [
+    {
+      "name": "Anime",
+      "upgradeAllowed": false,
+      "cutoff": "Bluray-1080p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "Bluray-1080p",
+        "Bluray-1080p Remux"
+      ],
+      "formats": {
+        "Not Dubbed": 1,
+        "Japanese": 100
+      }
+    },
+    {
+      "name": "HD - 720p/1080p",
+      "upgradeAllowed": false,
+      "cutoff": "HDTV-720p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-720p",
+        "HDTV-1080p",
+        {
+          "group": "WEB 720p",
+          "items": [
+            "WEBRip-720p",
+            "WEBDL-720p"
+          ]
+        },
+        "Bluray-720p",
+        {
+          "group": "WEB 1080p",
+          "items": [
+            "WEBRip-1080p",
+            "WEBDL-1080p"
+          ]
+        },
+        "Bluray-1080p"
+      ],
+      "formats": {}
+    },
+    {
+      "name": "HD-1080p",
+      "upgradeAllowed": false,
+      "cutoff": "HDTV-1080p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-1080p",
+        {
+          "group": "WEB 1080p",
+          "items": [
+            "WEBRip-1080p",
+            "WEBDL-1080p"
+          ]
+        },
+        "Bluray-1080p"
+      ],
+      "formats": {}
+    },
+    {
+      "name": "HD-720p",
+      "upgradeAllowed": false,
+      "cutoff": "HDTV-720p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-720p",
+        {
+          "group": "WEB 720p",
+          "items": [
+            "WEBRip-720p",
+            "WEBDL-720p"
+          ]
+        },
+        "Bluray-720p"
+      ],
+      "formats": {}
+    },
+    {
+      "name": "Nederlands",
+      "upgradeAllowed": false,
+      "cutoff": "Bluray-1080p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-1080p",
+        "Bluray-720p",
+        {
+          "group": "WEB 1080p",
+          "items": [
+            "WEBRip-1080p",
+            "WEBDL-1080p"
+          ]
+        },
+        "Bluray-1080p"
+      ],
+      "formats": {
+        "Language: Original": -100,
+        "Language: Prefer Dutch": 100,
+        "Japanese": -100
+      }
+    },
+    {
+      "name": "Original",
+      "upgradeAllowed": false,
+      "cutoff": "Bluray-1080p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-1080p",
+        {
+          "group": "WEB 1080p",
+          "items": [
+            "WEBRip-1080p",
+            "WEBDL-1080p"
+          ]
+        },
+        "Bluray-1080p"
+      ],
+      "formats": {
+        "Language: Original": 100,
+        "Not Dubbed": 100
+      }
+    },
+    {
+      "name": "Ultra-HD",
+      "upgradeAllowed": false,
+      "cutoff": "HDTV-2160p",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 0,
+      "qualities": [
+        "HDTV-2160p",
+        {
+          "group": "WEB 2160p",
+          "items": [
+            "WEBRip-2160p",
+            "WEBDL-2160p"
+          ]
+        },
+        "Bluray-2160p"
+      ],
+      "formats": {}
+    }
+  ],
+  "rootfolder": [
+    {
+      "path": "/media/tv"
+    }
+  ],
+  "downloadclient": [
+    {
+      "name": "qBittorrent",
+      "enable": true,
+      "priority": 1,
+      "implementation": "QBittorrent",
+      "removeCompletedDownloads": true,
+      "removeFailedDownloads": true,
+      "tags": [],
+      "fields": {
+        "host": "gluetun",
+        "port": 8080,
+        "useSsl": false,
+        "username": "${QBITTORRENT_USER}",
+        "password": "${QBITTORRENT_PASSWORD}",
+        "tvCategory": "tv-sonarr",
+        "recentTvPriority": 0,
+        "olderTvPriority": 0,
+        "initialState": 0,
+        "sequentialOrder": false,
+        "firstAndLast": false,
+        "contentLayout": 0
+      }
+    }
+  ],
+  "remotepathmapping": [
+    {
+      "host": "gluetun",
+      "remotePath": "/downloads/",
+      "localPath": "/media/downloads/"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "main": {
+    "applicationTitle": "Jellyseerr",
+    "defaultPermissions": 8388784,
+    "defaultQuotas": {
+      "movie": {
+        "quotaLimit": 0,
+        "quotaDays": 7
+      },
+      "tv": {
+        "quotaLimit": 0,
+        "quotaDays": 7
+      }
+    },
+    "discoverRegion": "",
+    "enableSpecialEpisodes": false,
+    "hideAvailable": false,
+    "locale": "en",
+    "localLogin": true,
+    "mediaServerLogin": true,
+    "originalLanguage": "",
+    "partialRequestsEnabled": true,
+    "streamingRegion": "ES"
+  },
+  "radarr": [
+    {
+      "activeDirectory": "/media/movies",
+      "activeProfileName": "HD-1080p",
+      "baseUrl": "",
+      "hostname": "radarr",
+      "is4k": false,
+      "isDefault": true,
+      "minimumAvailability": "released",
+      "name": "Radarr",
+      "port": 7878,
+      "preventSearch": false,
+      "syncEnabled": false,
+      "tagRequests": false,
+      "tags": [],
+      "useSsl": false
+    }
+  ],
+  "sonarr": [
+    {
+      "activeAnimeDirectory": "/media/tv",
+      "activeAnimeProfileName": "Anime",
+      "activeDirectory": "/media/tv",
+      "activeProfileName": "HD-1080p",
+      "animeSeriesType": "anime",
+      "animeTags": [],
+      "baseUrl": "",
+      "enableSeasonFolders": true,
+      "hostname": "sonarr",
+      "is4k": false,
+      "isDefault": true,
+      "name": "Sonarr",
+      "port": 8989,
+      "preventSearch": false,
+      "syncEnabled": false,
+      "tagRequests": false,
+      "tags": [],
+      "useSsl": false
+    }
+  ]
+}
