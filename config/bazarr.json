@@ -9,10 +9,10 @@
       "ignore_pgs_subs": false,
       "minimum_score": 90,
       "minimum_score_movie": 70,
-      "movie_default_enabled": false,
-      "movie_default_profile": "",
-      "serie_default_enabled": false,
-      "serie_default_profile": "",
+      "movie_default_enabled": true,
+      "movie_default_profile": 1,
+      "serie_default_enabled": true,
+      "serie_default_profile": 1,
       "subzero_mods": [
         "common",
         "fix_uppercase"
