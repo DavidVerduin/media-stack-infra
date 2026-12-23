@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "general": {
+      "adaptive_searching": true,
+      "enabled_providers": [
+        "opensubtitlescom",
+        "subtis"
+      ],
+      "ignore_pgs_subs": false,
+      "minimum_score": 90,
+      "minimum_score_movie": 70,
+      "movie_default_enabled": false,
+      "movie_default_profile": "",
+      "serie_default_enabled": false,
+      "serie_default_profile": "",
+      "subzero_mods": [
+        "common",
+        "fix_uppercase"
+      ],
+      "upgrade_subs": true,
+      "use_embedded_subs": true,
+      "use_radarr": true,
+      "use_sonarr": true,
+      "wanted_search_frequency": 6,
+      "wanted_search_frequency_movie": 6
+    },
+    "radarr": {
+      "ip": "radarr",
+      "port": 7878,
+      "base_url": "",
+      "ssl": false,
+      "only_monitored": false
+    },
+    "sonarr": {
+      "ip": "sonarr",
+      "port": 8989,
+      "base_url": "",
+      "ssl": false,
+      "only_monitored": false
+    }
+  },
+  "languages": [
+    "en",
+    "es",
+    "nl"
+  ],
+  "profiles": [
+    {
+      "profileId": 1,
+      "name": "Español",
+      "cutoff": null,
+      "profileType": "basic",
+      "items": [
+        {
+          "id": 1,
+          "language": "es",
+          "audio_exclude": "True",
+          "audio_only_include": "False",
+          "hi": "False",
+          "forced": "False"
+        }
+      ],
+      "mustContain": [],
+      "mustNotContain": [],
+      "originalFormat": 0,
+      "tag": null
+    },
+    {
+      "profileId": 2,
+      "name": "English",
+      "cutoff": null,
+      "profileType": "basic",
+      "items": [
+        {
+          "id": 1,
+          "language": "en",
+          "audio_exclude": "False",
+          "audio_only_include": "False",
+          "hi": "False",
+          "forced": "False"
+        }
+      ],
+      "mustContain": [],
+      "mustNotContain": [],
+      "originalFormat": 0,
+      "tag": null
+    },
+    {
+      "profileId": 3,
+      "name": "Nederlands",
+      "cutoff": null,
+      "profileType": "basic",
+      "items": [
+        {
+          "id": 1,
+          "language": "nl",
+          "audio_exclude": "False",
+          "audio_only_include": "False",
+          "hi": "False",
+          "forced": "False"
+        }
+      ],
+      "mustContain": [],
+      "mustNotContain": [],
+      "originalFormat": 0,
+      "tag": null
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "config/host": {
+    "analyticsEnabled": true,
+    "authenticationMethod": "forms",
+    "authenticationRequired": "enabled",
+    "backupInterval": 7,
+    "backupRetention": 28,
+    "instanceName": "Prowlarr",
+    "logLevel": "debug",
+    "urlBase": ""
+  },
+  "tag": [
+    {
+      "label": "cloudfare"
+    },
+    {
+      "label": "vpn"
+    }
+  ],
+  "indexerproxy": [
+    {
+      "name": "FlareSolverr",
+      "implementation": "FlareSolverr",
+      "tags": [
+        "cloudfare"
+      ],
+      "fields": {
+        "host": "http://flaresolverr:8191",
+        "requestTimeout": 60
+      }
+    },
+    {
+      "name": "gluetun-vpn",
+      "implementation": "Http",
+      "tags": [
+        "vpn"
+      ],
+      "fields": {
+        "host": "gluetun",
+        "port": 8888,
+        "username": "${GLUETUN_HTTPPROXY_USER}",
+        "password": "${GLUETUN_HTTPPROXY_PASSWORD}"
+      }
+    }
+  ],
+  "indexer": [
+    {
+      "name": "1337x",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "1337x",
+      "tags": [
+        "cloudfare",
+        "vpn"
+      ],
+      "fields": {
+        "definitionFile": "1337x",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false,
+        "primarydownloadlink": 1,
+        "fallbackdownloadlink": 0,
+        "disablesort": false,
+        "sort": 2,
+        "type": 1
+      }
+    },
+    {
+      "name": "Elitetorrent-wf",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "elitetorrent-wf",
+      "tags": [
+        "vpn"
+      ],
+      "fields": {
+        "definitionFile": "elitetorrent-wf",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false
+      }
+    },
+    {
+      "name": "EZTV",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "eztv",
+      "tags": [
+        "cloudfare",
+        "vpn"
+      ],
+      "fields": {
+        "definitionFile": "eztv",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false
+      }
+    },
+    {
+      "name": "LimeTorrents",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "limetorrents",
+      "tags": [
+        "cloudfare",
+        "vpn"
+      ],
+      "fields": {
+        "definitionFile": "limetorrents",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false,
+        "primarydownloadlink": 1,
+        "fallbackdownloadlink": 0,
+        "sort": 0
+      }
+    },
+    {
+      "name": "Nyaa.si",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "nyaasi",
+      "tags": [],
+      "fields": {
+        "definitionFile": "nyaasi",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false,
+        "prefer_magnet_links": true,
+        "sonarr_compatibility": false,
+        "strip_s01": false,
+        "radarr_compatibility": false,
+        "filter-id": 0,
+        "cat-id": 0,
+        "sort": 0,
+        "type": 1
+      }
+    },
+    {
+      "name": "The Pirate Bay",
+      "enable": true,
+      "priority": 25,
+      "implementation": "Cardigann",
+      "definitionName": "thepiratebay",
+      "tags": [
+        "vpn"
+      ],
+      "fields": {
+        "definitionFile": "thepiratebay",
+        "baseSettings.limitsUnit": 0,
+        "torrentBaseSettings.preferMagnetUrl": false,
+        "apiurl": "apibay.org",
+        "top100": 6
+      }
+    }
+  ],
+  "applications": [
+    {
+      "name": "Radarr",
+      "enable": true,
+      "implementation": "Radarr",
+      "syncLevel": "fullSync",
+      "tags": [],
+      "fields": {
+        "prowlarrUrl": "http://prowlarr:9696",
+        "baseUrl": "http://radarr:7878",
+        "apiKey": "${RADARR_API_KEY}",
+        "syncCategories": [
+          2000,
+          2010,
+          2020,
+          2030,
+          2040,
+          2045,
+          2050,
+          2060,
+          2070,
+          2080,
+          2090
+        ],
+        "syncRejectBlocklistedTorrentHashesWhileGrabbing": false
+      }
+    },
+    {
+      "name": "Sonarr",
+      "enable": true,
+      "implementation": "Sonarr",
+      "syncLevel": "fullSync",
+      "tags": [],
+      "fields": {
+        "prowlarrUrl": "http://prowlarr:9696",
+        "baseUrl": "http://sonarr:8989",
+        "apiKey": "${SONARR_API_KEY}",
+        "syncCategories": [
+          5000,
+          5010,
+          5020,
+          5030,
+          5040,
+          5045,
+          5050,
+          5090
+        ],
+        "animeSyncCategories": [
+          5070
+        ],
+        "syncAnimeStandardFormatSearch": true,
+        "syncRejectBlocklistedTorrentHashesWhileGrabbing": false
+      }
+    }
+  ]
+}
