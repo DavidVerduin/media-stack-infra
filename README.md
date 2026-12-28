@@ -12,7 +12,7 @@ la imagen publicada en GHCR por el CI/CD de ese repo.
 
 ## Web Scrapper
 
-`web-scrapper` es un proyecto independiente (repo `web-scrapper`, carpeta `~/projects/web-scrapper`), no forma parte de este stack. Si se usa su override `docker-compose.vpn.yml`, sale a Internet por el proxy de gluetun de este stack a través de la red `media-server_default`.
+`web-scrapper` es un proyecto independiente (repo `web-scrapper`, carpeta `~/projects/web-scrapper`), no forma parte de este stack. Si se usa su override `docker-compose.vpn.yml`, sale a Internet por el proxy de gluetun de este stack a través de la red `media-salida`, donde no hay nada más. Las redes y quién ve a quién se explican al principio de `docker-compose.yml`.
 
 ## Clonar este repo (primera vez, o en una máquina nueva)
 
